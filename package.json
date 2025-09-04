@@ -1,0 +1,34 @@
+{
+  "name": "my-turborepo",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "dotenv -- bunx turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "db:generate": "turbo run db:generate"
+  },
+  "devDependencies": {
+    "@fullstacksjs/eslint-config": "^13.2.2",
+    "dotenv-cli": "^10.0.0",
+    "eslint-plugin-turbo": "^2.5.6",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "bun@1.2.20",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@hono/node-server": "^1.19.1",
+    "@prisma/client": "^6.15.0",
+    "morgan": "^1.10.1",
+    "prisma": "^6.15.0"
+  }
+}
