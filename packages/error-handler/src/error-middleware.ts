@@ -1,4 +1,4 @@
-import { ErrorHandler as HonoErrorHandler } from "hono";
+import { ErrorHandler, ErrorHandler as HonoErrorHandler } from "hono";
 import { AppError } from "./errors/index.js";
 import { ErrorMiddlewareOptions, ErrorResponse } from "./type.js";
 
@@ -11,8 +11,9 @@ const defaultOptions: Required<ErrorMiddlewareOptions> = {
       console.error(message, error);
     },
   },
-  formatResponse: (error: Error, path: string): ErrorResponse => ({
+  formatResponse: (error, path) => ({
     error: error.message,
+    details: error instanceof AppError ? error.details : undefined,
     statusCode: error instanceof AppError ? error.statusCode : 500,
     timestamp: new Date().toISOString(),
     path,

@@ -1,10 +1,11 @@
 import { AuthError, ValidationError } from "@repo/error-handler";
 import redis from "@repo/redis";
-import crypto from "crypto";
+import { randomInt } from "crypto";
 import type { RegistrationData } from "../../types";
 import { sendEmail } from "./sendMail";
 
 const emailRegex = /^\S+@\S+\.\S+$/;
+
 export const validateRegistrationData = (data: RegistrationData, userType: "seller" | "user" = "user") => {
   const { name, email, password, phone_number: phoneNumber, country } = data;
 
@@ -41,7 +42,7 @@ export const trackOtpRequest = async (email: string) => {
 };
 
 export const sendOtp = async (name: string, email: string, template: string) => {
-  const otp = crypto.randomInt(1000, 9999).toString();
+  const otp = randomInt(1000, 9999).toString();
 
   await sendEmail(email, "Your OTP Code", template, { name, otp });
   // Store OTP in Redis with expiration
@@ -67,6 +68,5 @@ export const verifyOtp = async (email: string, otp: string) => {
     await redis.set(failedAttemptsKey, failedAttempts + 1);
     throw new ValidationError(`Incorrect OTP. ${2 - failedAttempts} attempt left`);
   }
-
   await redis.del(`otp:${email}`, failedAttemptsKey);
 };

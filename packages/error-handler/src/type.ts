@@ -1,3 +1,5 @@
+import { AppError } from "./errors/index.js";
+
 export interface ErrorResponse {
   error: string;
   statusCode: number;
@@ -11,7 +13,7 @@ export interface ErrorMiddlewareOptions {
   showStack?: boolean;
   logErrors?: boolean;
   customErrorMap?: Record<string, number>;
-  formatResponse?: (error: Error, path: string) => ErrorResponse;
+  formatResponse?: (error: AppError | Error, path: string) => ErrorResponse;
   logger?: {
     error: (message: string, error?: Error) => void;
   };
